@@ -1,0 +1,92 @@
+
+==============================================================================
+1. Linear member (rho = 1, sigma = infinity)
+==============================================================================
+  dU/dc_i = B*Lambdat - theta*(1 - B)
+  [PASS] dU/dc_i = B Lambda~ - (1-B) theta does not depend on c_i or on S (through W)
+  [PASS] dU/dc_i = (1-B) Lambda~ (psi - p),  psi = B/(1-B),  p = theta/Lambda~
+  [PASS] Linear member / (1-B) = X_i + g c_i + a (Lambda_i - 1) c_i with g = psi, a = lambda psi (AGH 1998)
+  [PASS] On K_n the coefficient equals AGH's g - 1 + m + m(n-1)a  (m = beta/n)
+  [PASS] odds(pi) = psi^sigma p^(1-sigma) = p (psi/p)^sigma
+  [PASS] sigma -> infinity: odds -> infinity if psi > p (psi = 2p)
+  [PASS] sigma -> infinity: odds -> 0 if psi < p (psi = p/2)
+  [PASS] with pi -> 1, the interior rule pi W/theta exceeds e (W >= e, theta < 1): the upper corner binds
+  p_K, p_C, p_L at the design = (1/(2*(lambda + 1)), 1/(3*lambda + 2), 1/(2*(lambda + 2)))
+  [PASS] p_K = 1/(2(1+lambda)), p_C = 1/(2+3 lambda), p_L = 1/(4+2 lambda)
+  [PASS] p_K - p_L = 1/(4(1+lambda)(2+lambda)) * 2 > 0 for every lambda >= 0
+  [PASS] p_K - p_C = lambda/(2(1+lambda)(2+3lambda)) >= 0, zero iff lambda = 0
+  [PASS] p_L <= p_C iff lambda <= 2 (design)
+  [PASS] general n: p_C = p_L at lambda = 2n/((n^2+n)(2-beta) - 2beta) = lambda_bar_n(beta)
+  [PASS] n = 3: p_L = p_K at lambda = 3/(2(3-2beta)) (the leaf-regular bound of the CES proposition)
+
+==============================================================================
+2. Leontief member (sigma -> 0, eta fixed; kappa = 1/eta)
+==============================================================================
+  [PASS] kink X = kappa Y gives c = W/(kappa Lambda~ + theta)
+  [PASS] share pi = p/(p + kappa)
+  [PASS] odds(pi) = p/kappa = eta p (eta = 1/kappa)
+  [PASS] CES odds eta p^(1-sigma) -> eta p as sigma -> 0
+  [PASS] min{X, kappa Y}: kappa Y increasing and X decreasing in c, so the kink is the unique maximiser
+  [PASS] slope dc/dS = (beta/d)/(kappa Lambda~ + theta) = pi beta/(d - beta)
+  [PASS] elasticity of giving w.r.t. theta at fixed W: -pi
+  [PASS] BR  <=>  m_i c_i = e + (beta/d_i) sum_{j in G_i}(c_j - c_i),  m_i = kappa Lambda~ + 1 - beta
+  [PASS] regular graph (any degree): c = e/(kappa Lambda~ + 1 - beta)
+  [PASS] K_n: share-game formula with pi = theta/(theta + kappa Lambda~) gives e/(kappa Lambda~ + 1 - beta)
+  [PASS] K_n ceiling pi < theta/Lambda  <=>  kappa Lambda~ > beta (with Lambda - theta = beta)
+  [PASS] K_n Leontief: phi_i = n pi_i/(n - (1-pi_i) beta) = 1/(1 + kappa_i Lambda~)
+  [PASS] K_3 heterogeneous: c_i = e/((1 + kappa_i Lambda~) mu), mu = 1 - (beta/n) sum_j 1/(1 + kappa_j Lambda~)
+  [PASS] star, common leaves: c_C = 2e(n a_L + beta(n-1))/(2n a_C a_L - beta^2(n-1)), a = kappa Lambda~ + theta
+  [PASS] star: c_L = (e + (beta/2) c_C)/a_L
+  [PASS] star: (m_C + k)(c_C - c_L) = (m_L - m_C) c_L,  k = (n-1)beta/n + beta/2
+  [PASS] m_C + k = kappa_C Lambda~_C + 1 - beta/n + beta/2 > 0 (beta < 2 <= n)
+  [PASS] equal proportions, lambda = 0: c_C = c_L = e/(kappa + 1 - beta) (topology invariance)
+  [PASS] common products kappa_C Lambda~_C = kappa_L Lambda~_L = q: c_C = c_L = e/(q + 1 - beta)
+  [PASS] heterogeneous leaves (n = 4): c_C = 2e(n + beta H)/(2n a_C - beta^2 H), H = sum_j 1/a_j
+  [PASS] S_3, lambda = 0: c_C = 2e(4k_L+5)/den0, c_L = 2e(4k_C+5)/den0
+  [PASS] S_3, lambda = 1: c_C = 2e(6k_L+5)/den1, c_L = 10e(2k_C+1)/den1
+  c_L - c_K (design, common kappa) = 2*e*kappa_C*lambda*(6*kappa_C*lambda + 4*kappa_C - 1)/((2*kappa_C*lambda + 2*kappa_C - 1)*(6*kappa_C**2*lambda**2 + 16*kappa_C**2*lambda + 8*kappa_C**2 + 5*kappa_C*lambda + 6*kappa_C - 5))
+  c_K - c_C (design, common kappa) = 2*e*kappa_C*lambda*(2*kappa_C*lambda + 4*kappa_C - 3)/((2*kappa_C*lambda + 2*kappa_C - 1)*(6*kappa_C**2*lambda**2 + 16*kappa_C**2*lambda + 8*kappa_C**2 + 5*kappa_C*lambda + 6*kappa_C - 5))
+  [PASS] design: c_L > c_K for every lambda > 0 on the interior region
+  [PASS] design: c_K > c_C for every lambda > 0 on the interior region
+  [PASS] design: c_L = c_K = c_C at lambda = 0
+  numerator of c_L - c_K = 2*e*kappa_C*lambda*(6*kappa_C*lambda + 4*kappa_C - 1)
+  numerator of c_K - c_C = 2*e*kappa_C*lambda*(2*kappa_C*lambda + 4*kappa_C - 3)
+  [PASS] H7 at sigma = 0: D1 = -log((1+3lambda/2)/(1+lambda)), D2 = -log((2+lambda)/(1+lambda))
+  [PASS] H7 at sigma = 0, lambda = 0: (D1, D2) = (0, -log 2)
+  [PASS] H5 at sigma = 0: T = Lambda~_C/Lambda~_L = (1+3lambda/2)/(1+lambda/2), T(0,0) = 1
+  random connected networks: 300; max |BR iteration - e Omega^-1 1| = 1.60e-14
+  [PASS] Leontief equilibrium = e Omega^{-1} 1 on random networks (Omega = diag(m) + beta diag(1/d) Lap)
+  [PASS] maximum principle: min_i e/m_i <= c_j <= max_i e/m_i
+  [PASS] Omega^{-1} > 0 entrywise: dc_i/dkappa_j < 0 for all i, j
+
+==============================================================================
+3. Cobb-Douglas member (sigma = 1)
+==============================================================================
+  [PASS] sigma = 1: odds(pi) = psi, independent of p (hence of lambda and position)
+  [PASS] H7 at sigma = 1: D1 = D2 = 0
+  [PASS] H5 at sigma = 1: T = theta_C/theta_L = 2
+  [PASS] K_n: c = B n e/(n - beta - B beta (n-1))
+  [PASS] design ceiling of the regular member B = 1/4
+
+==============================================================================
+4. Calibrated comparison at the design: regular member contributes 6 tokens
+==============================================================================
+  [PASS] CD: B = 1/7
+  CD star (B = 1/7): centre, leaf = (330/43, 510/43, 7.674418604651163, 11.86046511627907)
+  [PASS] CD star at B = 1/7 is interior (both below 15)
+  Leontief lambda=0: kappa = 3; centre, leaf = (6, 6, 6.0, 6.0)
+  [PASS] Leontief lambda=0: interior (kappa Lambda~ >= beta at every position)
+  Leontief lambda=1: kappa = 3/2; centre, leaf = (420/79, 600/79, 5.3164556962025316, 7.594936708860759)
+  [PASS] Leontief lambda=1: interior (kappa Lambda~ >= beta at every position)
+  [PASS] Leontief lambda = 0: centre = leaf = regular = 6
+  Linear lambda=0: give e iff psi > p; (p_K, p_C, p_L) = (1/2, 1/2, 1/4)
+  Linear lambda=1: give e iff psi > p; (p_K, p_C, p_L) = (1/4, 1/5, 1/6)
+
+  Calibrated table (regular member = 6 tokens):
+    Cobb-Douglas   lambda=any: centre=7.674 leaf=11.860 (intensity 1/7)
+    Leontief       lambda=0: centre=6.000 leaf=6.000 (intensity 3)
+    Leontief       lambda=1: centre=5.316 leaf=7.595 (intensity 3/2)
+
+==============================================================================
+SUMMARY s13_special_cases: 55 PASS, 0 FAIL
+==============================================================================

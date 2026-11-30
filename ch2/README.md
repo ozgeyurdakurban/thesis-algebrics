@@ -51,6 +51,7 @@ SE = sum_i X_i = n e + sum_i (s_i - 1) c_i ,  s_i = sum_{k in N[i]} beta/d_k
 | `s09_warmglow.py` | additive-baseline warm-glow benchmark (common and heterogeneous weights) | 10 |
 | `s10_impact_altruism.py` | general model with impact weight: moral component as agency-restricted AGH (1998) utility (lambda = alpha/g); general best response; lambda-invariance iff sigma = 1; dc/dlambda on networks; price elasticity of giving; altruism (CFS 2008 WTP, MAT ordering, OVX-type decomposition); identification of (sigma, lambda) from the n = 3 design and the Star rotation; exact leaf-centre condition and its thresholds; equal giving shares across positions iff sigma = 1; dictator share = B at sigma = 1 | 61 |
 | `s12_rebate_match.py` | rebate-match identification: log-odds `l = sigma b + (1-sigma) log p`; rebate identifies sigma for any lambda; match inversion `lambda = (R-1)/(nu_I - R nu_0)` (unique, f' > 0); sigma = 1 leaves lambda unidentified; equal-price pair (p_I/p_P in (1,k), net-transfer ratio bound, sign for sigma > 1); constant-gross rule gives sigma_hat < 0; profile estimator linearity | 29 |
+| `s13_special_cases.py` | special cases of the CES family: linear member (marginal utility, dominant strategy `c_i = e 1{psi_i > p_i}`, psi = B/(1-B), equivalence with AGH (1998), limit sigma -> infinity, thresholds at the design, `lbar_n(beta)` as the linear leaf-centre threshold); Leontief member (kink, share `odds = eta p`, slope, elasticity `-pi`, local form `m_i c_i = e + (beta/d_i) sum_j (c_j - c_i)`, regular graphs, K_n with heterogeneous proportions, star closed form, centre-leaf condition, exact design orderings leaf > regular > centre for lambda > 0, H5 and H7 at sigma = 0, `c = e Omega^{-1} 1` and bounds on 300 random networks); Cobb-Douglas properties; calibrated comparison (regular member at 6 tokens) | 55 |
 | `common.py`, `netlib.py` | symbolic helpers; numerical solvers (closed form on the active set, BR iteration, formula-free utility maximisation) | |
 
 ## Map to the thesis (version of 25 October 2026)
@@ -125,3 +126,19 @@ CES
 6. Cycle: the claim that a higher B_i raises i's contribution above an "otherwise identical neighbour" is replaced by the exact statement (ordering by B only on C_3).
 7. Monte Carlo: `Pr(P > C)` is the probability that the *mean* periphery contribution exceeds the centre's.
 8. Notation: the CES prosocial weight is written B_i (= 1 - delta_i) throughout.
+
+## Special cases of the CES family (30 Nov 2026)
+
+The thesis treats CES as the general model and its three classical members as special cases of the
+network game in giving shares (Section 2.4.4 and Appendix A as compiled on 30 Nov 2026).
+
+| Thesis result | Content | Script |
+|---|---|---|
+| Section 2.3.2, eq. (2.16)-(2.17) | linear member `U = (1-B)X + BY`; AGH form with `g = psi`, `a = lambda psi` | s13 (1) |
+| Table 2.4 | the three members side by side | s13 (1-3) |
+| Prop. 2.4.23 | linear member: dominant strategy, uniqueness, limit sigma -> infinity, thresholds at the design | s13 (1); simulations/sim15 |
+| Prop. 2.4.24 | properties of the Cobb-Douglas member | s13 (3); s02-s04 |
+| Prop. 2.4.27 | Leontief member on any network: `c = e Omega^{-1} 1`, bounds, topology invariance, `dc/dkappa < 0` | s13 (2) |
+| Prop. 2.4.28 | Leontief star: closed form, centre-leaf condition, exact design orderings | s13 (2) |
+| Appendix A.1 | Cobb-Douglas best response and equilibria (moved from the main text) | s02-s04 |
+| Appendix A.2-A.3 | Leontief closed forms (K_n heterogeneous, S_3 at lambda = 0, 1); linear thresholds | s13 (2) |
